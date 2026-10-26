@@ -8,6 +8,7 @@ Start with [Getting started](Getting-started), then pick what you need:
 * [Wallet overview](Wallet-overview) - One address as a ledger: balance, history, counterparties and the group of wallets it was spent with.
 * [Trace layout](Trace-layout) - Following the money one step at a time, arranging it, and choosing what to show, hide and group.
 * [Analysis and findings](Analysis-and-findings) - What the analysis finds, how auto-expand follows the money, and what none of it proves.
+* [Accuracy](Accuracy) - How often the guesses are right on test data where the answer is known, and where they break.
 * [Reports and exports](Reports-and-exports) - The investigation report and the other ways to take your work out of Hopline.
 * [Labels, tags and packs](Labels-tags-and-packs) - Names, tags and notes: your own, the built-in list, label packs and the OFAC sanctions list.
 * [Views and navigation](Views-and-navigation) - The workspace's layouts, focus and Back/Forward, filters, search, undo, copying and the other controls.
