@@ -2,7 +2,14 @@
 
 How to open Hopline, run it on your own computer, and what you can paste into it.
 
-**Where to start:** open `index.html`, paste an address or a transaction ID, and it opens the right page. A transaction ID opens in the workspace, an address as a wallet overview.
+**Where to start:** open `index.html` and paste an address or a transaction ID. The page says what it recognised and offers the pages that can take it, and Enter opens the first one:
+
+* an **address** opens the wallet overview (Enter), or the workspace to start a trace from it;
+* a **transaction ID** opens the workspace, because a transaction has no overview of its own (the overview button stays in view, greyed, and says why);
+* **2 to 10** addresses and transaction IDs, separated by spaces, commas or new lines, open together in the workspace (the overview takes one address);
+* a **Hopline link** (a canvas link or a link to transactions, pasted whole) opens in the workspace.
+
+Explorer links (mempool.space, blockstream.info) and `bitcoin:` addresses are understood. An address that fails its checksum is reported on the start page, before any page is opened, and a list pasted one entry to a line stays a list. Below the box are two samples (the wallet that received the Colonial Pipeline ransom, and a sample transaction) and a link to the workspace, where *Open a workspace file* loads a saved one. A published copy that counts visits counts the two samples by name, as it does the samples inside the pages. The page does not remember which page you chose. Under the cards it says what leaves your browser: the lookups go to the data source you chose and prices to mempool.space.
 
 * **Workspace** (`public/workspace.html`) - a graph of transactions and wallets: trace the money step by step, group and filter, find patterns, label wallets, and write a report you can hand over.
 
