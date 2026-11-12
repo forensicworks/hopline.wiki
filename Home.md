@@ -16,6 +16,6 @@ Start with [Getting started](Getting-started), then pick what you need:
 * [Fiat values](Fiat-values) - Showing amounts in a currency, and how far to trust the prices.
 * [Data sources and limits](Data-sources-and-limits) - Where the data comes from, balances, the backup server, rate limits, running your own server, Tor and outside look-ups.
 * [Development](Development) - Running the tests and looking after the data files.
-* [Publishing a copy](Publishing-a-copy) - Building a copy of the pages for a web site, the visit counter, and the deploy workflow.
+* [Publishing a copy](Publishing-a-copy) - Building a copy of the pages for a web site, and the deploy workflow.
 
 Also in the repository: [docs/interface.md](https://github.com/forensicworks/hopline/blob/master/docs/interface.md) (the command-line tool and the AI assistant), [ROADMAP.md](https://github.com/forensicworks/hopline/blob/master/ROADMAP.md), [SECURITY.md](https://github.com/forensicworks/hopline/blob/master/SECURITY.md) and [CONTRIBUTING.md](https://github.com/forensicworks/hopline/blob/master/CONTRIBUTING.md).
