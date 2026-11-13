@@ -69,4 +69,28 @@ The first two cards are always in view. When two or more follow them, the page f
 
 **How these were made.** Each canvas was built from the transactions as a public explorer returns them, with the transactions that funded the first wallet left out and a few labels and notes added. The peel runs are laid out as a straight line with the payments peeled upward, because the default layout draws a run like this as a tangle. All of them are ordinary canvases: select, expand, label and export as in any other.
 
-More examples are planned: a swap or bridge, and a batch payment.
+## A batch payment
+
+**What it is.** A real transaction from 16 November 2021, `2ce0377b41ca82a4709f3a6a176d917cdbd2285d353a22365bace58f9a90cdc9`: one input of 0.29797486 BTC paying 12 different wallets in one transaction, with amounts from 0.0009 to 0.27 BTC.
+
+**Walk through it.** The whole transaction is on the canvas: the paying wallet, the transaction with its *BATCH 1→12* badge, and the twelve recipients fanning out, each line labelled with its amount. Compare the CoinJoin: many outputs there too, but several payers.
+
+**It does not show** who is paying or being paid. A batch like this is typical of an exchange or service paying many people at once, but a payroll or a payout run looks the same.
+
+## A payment that asks to be swapped
+
+**What it is.** A real transaction from 18 October 2026, `e045a10b4512aad52e7f70bab09bd0ca031992b23a99268bd6cf6615c2fecebe`: one input of 0.0006348 BTC, a payment of 0.00026004 BTC, 0.00036848 BTC back as change, and a third output, an OP_RETURN, that holds a memo.
+
+**Walk through it.** Hopline reads the memo as a THORChain swap memo and marks the transaction *SWAP → E* (the *E* is a short code for the asset the payment is to be swapped into). Select the transaction to read what the memo asks for: the asset, the address on the other chain it is to be paid out to, a limit and an affiliate. The grey vertex on the canvas is the memo output. The payment goes to a wallet with hundreds of transactions and over a thousand bitcoin received, which is how a swap service takes deposits. All of the transaction is in the example, the memo output included: a pattern can only be read from a whole transaction.
+
+**It does not show** that the swap happened: the memo is what the sender wrote, and a swap that cannot be done is refunded. What happens on the other chain is not on this one, so the next step of a trail like this is to follow the address in the memo there.
+
+## A wallet a security vendor lists for a ransomware group
+
+**What it is.** The wallet `bc1q0wf73xmcqkvrvs7tj49hznxqqgt6tp359gk0az`, which the [WatchGuard Technologies ransomware tracker](https://www.watchguard.com/wgrd-security-hub/ransomware-tracker/dark-angels) lists among the wallets of the Dark Angels group. Four real transactions, May and June 2022: a tiny first payment of 0.00012345 BTC; then exactly 38.14 BTC in one payment (the tracker gives 38.14 BTC as one of the group's extortion amounts); twenty minutes later the 38.14 BTC leave in two pieces, 6.356666 BTC and 31.783321 BTC (one sixth and five sixths); and on 23 June the leftover 0.00012345 BTC is spent together with 6.356623 BTC from another wallet.
+
+**Walk through it.** The wallet carries the name *Dark Angels wallet, per WatchGuard* and Hopline's red **THREAT** tag, so it is the reference for routes (the *Route to* part of the other vertices is measured from it). The *ROUND 38.14 BTC* badge is on the payment. Select the wallet to read the note, which names the source.
+
+**It does not show** who paid, or who controls the wallet. The name and the tag are WatchGuard's claim, taken from its page; the chain shows only the amounts and where the coins went. The page names no transaction and no victim: the example is matched on the address and on the amount, which is not proof that any person paid a ransom. Hopline links to the page and does not copy it; it is WatchGuard's.
+
+More examples can be added the same way: the first two cards stay in view and the rest fold under *More examples*.
