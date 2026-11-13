@@ -1,6 +1,7 @@
 **[Hopline wiki](Home)**
 
 * [Getting started](Getting-started)
+* [Samples](Samples)
 * [Wallet overview](Wallet-overview)
 * [Trace layout](Trace-layout)
 * [Analysis and findings](Analysis-and-findings)
