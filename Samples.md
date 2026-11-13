@@ -27,4 +27,46 @@ The first two cards are always in view. When two or more follow them, the page f
 
 **It does not show** who is behind the wallet: that comes from public reporting, not from the chain.
 
-More examples are planned: a CoinJoin, a peel chain, a swap or bridge, a consolidation and a batch payment, and one that looks like a peel chain but is not.
+## A consolidation
+
+**What it is.** A real transaction from 21 January 2021, `0a097ace51cd19f90d8345ead061cf5cc2ade17556025ab7df8487b1e54e4d4d`: eight inputs from eight wallets gathered into one output of 0.20092093 BTC.
+
+**Walk through it.** The canvas shows all of it: the eight wallets on the left, the transaction with its *CONSOL 8→1* badge, and the one output. The dashed ring round the eight wallets is the common-input rule: wallets spent together are probably one owner, so Hopline groups them (a *Clusters* count in the Findings). There is no change: everything went to one place.
+
+**It does not show** who the owner is. The rule can be wrong: a CoinJoin or a wallet shared by several people breaks it. Compare the next example.
+
+## A CoinJoin
+
+**What it is.** A real transaction from 18 May 2026, `6a756922c594fe58d8cc54ee475e81fa5d4833c4c3c3f40f6e64c7093cfd5d57`: 18 inputs from 18 different wallets and 19 outputs, ten of them exactly 0.00547856 BTC.
+
+**Walk through it.** The whole transaction is on the canvas. The pink *COINJOIN?* badge says it looks like a CoinJoin: several wallets' inputs and several outputs of the same amount. Unlike the consolidation, the input wallets are **not** grouped, because wallets spent together in a CoinJoin are probably different owners. Select the transaction to read the reason.
+
+**It does not show** which output belongs to which input, or who took part: the equal outputs cannot be told apart, and the chain cannot prove that this is a CoinJoin and not some other batch of equal payments.
+
+## A peel chain: the same amount, again and again
+
+**What it is.** A run of 25 real transactions on 4 March 2024 (19:12 to 21:50 UTC), starting with `5c15e4945e11a04555275795d488a27e7f513f4f419198c5230404b4881689fc`. Each has one input and two outputs: exactly 1 BTC to the same wallet, and the rest passed on to the next transaction. The first 12 are shown.
+
+**Walk through it.** The coin runs along the straight line in the middle, each step labelled *PEEL 1/12* to *12/12*, with the amount on the line shrinking by 1 BTC each time. Every payment is peeled off upward, and all twelve land in one wallet (the *1 BTC* lines fanning into it). Hopline marks each step *ROUND 1 BTC* too, since the payment is a round amount.
+
+**It does not show** who owns any of the wallets or why this was done. Ordinary wallets that pay out of one coin look the same. The receiving wallet has over 10,000 transactions, so it may be a service rather than one person, and the run ends there: it later spends coins in larger batches (one of them 26 inputs), mixed with others.
+
+## A peel chain that may be a service paying out
+
+**What it is.** A real run of ten transactions on 3 March 2020, starting with `319b242430e7e00782a56496ed8ee253d0f839f7128973dc34c8b9272b395524`: a coin of about 75 BTC pays a small amount at each step and passes the rest on. Hopline marks it *PEEL 1/10* to *10/10*.
+
+**Walk through it.** It has the same shape as the previous example, but look at the numbers: under half a percent of the coin is peeled in all, and all ten transactions happen on the same day.
+
+**It does not show** whether a person or a service did this. A service paying out many customers from one large coin has the same shape; only more evidence, such as who the wallets are and what the payments were for, can tell them apart. That is why Hopline calls it a *possible* peel chain.
+
+## Where a trail meets an exchange
+
+**What it is.** A real deposit from 1 February 2023, `42c404ad990d5c1f0889e3506198430e256f23975a7e020cb31b44c0b1a782c1`: 4.2076562 BTC go to `1VERF5rDyVoS4mPCbK68vSGpVo95cAXRm`, a wallet that Hopline's built-in list names *Gemini Hot Wallet*, and 0.10807976 BTC come back as change.
+
+**Walk through it.** The trace starts at the depositor. The named wallet is drawn as a **green hexagon with the EXCH tag**: EXCH is Hopline's tag for an exchange, and it marks the wallet as a service. (A wallet that a list names as an exchange gets this tag by itself when you load it into a trace; here it is already set in the canvas.) Because it is a service, Hopline follows a trail until it meets one, and the Findings count *Service hand-offs 1*. Open the *Service hand-offs* list to see it, and select the named wallet to see the list's name and where it comes from.
+
+**It does not show** what the exchange did next: its wallets pool many people's coins, so the trail stops being about one person there. The name is a claim from a list, not proof.
+
+**How these were made.** Each canvas was built from the transactions as a public explorer returns them, with the transactions that funded the first wallet left out and a few labels and notes added. The peel runs are laid out as a straight line with the payments peeled upward, because the default layout draws a run like this as a tangle. All of them are ordinary canvases: select, expand, label and export as in any other.
+
+More examples are planned: a swap or bridge, and a batch payment.
