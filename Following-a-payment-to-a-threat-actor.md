@@ -22,7 +22,7 @@ Starting from a suspect's wallet and asking where its money came from, follow it
 
 ## Where an AI assistant fits
 
-The findings come from the analysis, never from a model. The *Assistant* section of the Controls panel gives a model the evidence, including the hand-offs and open ends, and it only reads, ranks or words it. Every transaction id and address in an answer is checked against the workspace (*Check ids*), which is how an invented one is caught.
+The findings come from the analysis, never from a model. The *Assistant* section of the Controls panel gives a model the evidence, including the hand-offs and open ends, and it only reads, ranks or words it. Every transaction id and address in an answer is checked against the workspace (*Check ids*), which is how an invented one is caught. The evidence also carries **timing and habits**, worked out by code: when a service first saw a transaction (only where you asked it, and the relay peer is left out), which transactions of different wallets are close in time, and for each group of wallets that signs, the version, locktime, sequence and fee rate it uses, the hours of the day it moves money (UTC) and where a habit changes. That is the material for questions such as *do these two wallets move together?*, with the answer weighed by how rare the match is and never read as an owner.
 
 | When | Ask for | What you get |
 |---|---|---|
