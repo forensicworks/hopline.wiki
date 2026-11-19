@@ -30,6 +30,9 @@ The findings come from the analysis, never from a model. The *Assistant* section
 | A transaction you cannot read at a glance | *An explanation of the selected vertex* (select it first) | Its inputs and outputs and what they suggest, in plain words. |
 | Before you write a conclusion | *A challenge* | What weakens the findings: low-confidence change guesses, CoinJoin-like links, transactions not loaded. The most useful one against overclaiming. |
 | After the outside names are in as labels and notes | *A draft of the findings text* | Cautious wording with an id after each fact, and a list of what the evidence does not show. Run *Check ids*, then edit it. |
+| When you want the answer as steps | *Next steps* (tick *Let the model propose actions* first) | A short checklist (select, ring, load, follow, compare two groups) with the model's reason beside each line. Nothing runs until you press *Apply*. |
+
+**Actions.** With *Let the model propose actions* ticked (it is off by default), the model may end an answer with a list of next steps, shown as a checklist under the answer. Each line is written by Hopline from the action, so a label or a note cannot put words into it; the model's reason is shown apart, marked as the model's. An id that is not in the evidence or the workspace (a made-up or garbled one) is left out and said so. Nothing runs until you press *Apply*, or *Apply all*, which first says how many requests the loads would take. A load or a follow is a load like any other: the data source you chose, the request limit, *Undo load*, and a line in the activity log. No action asks a third party anything.
 
 Not at the start: there is nothing to read yet, and which branch to follow is your call. And not for who owns a wallet, or when to stop. A model's text is a draft, not evidence.
 
